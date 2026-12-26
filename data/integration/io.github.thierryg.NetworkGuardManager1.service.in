@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.github.thierryg.NetworkGuardManager1
+Exec=@NETGUARD_DAEMON_PATH@
+User=root
+SystemdService=networkguard-managerd.service

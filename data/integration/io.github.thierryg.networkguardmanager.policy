@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>NetworkGuard Manager</vendor>
+  <vendor_url>https://github.com/thierryg/networkguard-manager-linux</vendor_url>
+  <icon_name>networkguard-manager</icon_name>
+
+  <action id="io.github.thierryg.networkguardmanager.view">
+    <description>View the network traffic and the state of the protection</description>
+    <message>Authentication is required to view the network traffic</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+
+  <action id="io.github.thierryg.networkguardmanager.decide">
+    <description>Accept or refuse a network flow</description>
+    <message>Authentication is required to accept or refuse a network flow</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="io.github.thierryg.networkguardmanager.configure">
+    <description>Change the firewall and the protection of the computer</description>
+    <message>Authentication is required to change the protection of the computer</message>
+    <defaults>
+      <allow_any>auth_admin_keep</allow_any>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+
+  <action id="io.github.thierryg.networkguardmanager.disable">
+    <description>Disable the firewall</description>
+    <message>Authentication is required to disable the firewall</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

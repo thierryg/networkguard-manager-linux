@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=NetworkGuard Manager
+GenericName=Firewall and Network Monitor
+Comment=Filter and observe the network traffic, detect attacks and harden the computer
+Exec=networkguard-manager
+Icon=networkguard-manager
+Terminal=false
+Categories=System;Security;Qt;
+Keywords=firewall;network;port;traffic;nftables;iptables;ufw;ebpf;attack;cve;knocking;usb;
+StartupNotify=true
+StartupWMClass=networkguard-manager
+Actions=traffic;threats;
+
+[Desktop Action traffic]
+Name=Traffic and access log
+Exec=networkguard-manager --page traffic
+
+[Desktop Action threats]
+Name=Attacks and vulnerabilities
+Exec=networkguard-manager --page threats

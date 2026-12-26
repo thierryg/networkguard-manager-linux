@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# NetworkGuard Manager, firewall and observation of the network
+
+name="NetworkGuard Manager"
+description="Filters and observes the network traffic of the computer"
+supervisor="supervise-daemon"
+command="@NETGUARD_DAEMON_PATH@"
+umask=077
+export LC_ALL=C.UTF-8
+
+depend() {
+	need localmount dbus
+	# The rules exist before the first packet. Another firewall starts earlier.
+	before net
+	after bootmisc nftables iptables ip6tables ufw firewalld
+}
+
+start_pre() {
+	checkpath --directory --mode 0700 /var/lib/networkguard-manager
+}

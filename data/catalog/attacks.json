@@ -1,0 +1,1409 @@
+{
+ "version": "2026-12-26",
+ "detectors": [
+  {
+   "id": "packet.malformed",
+   "name": "Malformed packet",
+   "cves": [],
+   "severity": "low",
+   "osi": 3,
+   "description": "The lengths or the options of a header are inconsistent. Such packets look for errors in network stacks."
+  },
+  {
+   "id": "ip.land",
+   "name": "LAND attack",
+   "cves": [
+    "CVE-1999-0016",
+    "CVE-2005-0688"
+   ],
+   "severity": "high",
+   "osi": 3,
+   "description": "The source and the destination are identical, which made old systems answer to themselves."
+  },
+  {
+   "id": "ip.spoofed-source",
+   "name": "Impossible source address",
+   "cves": [],
+   "severity": "medium",
+   "osi": 3,
+   "description": "The source is a loopback or multicast address: the packet was forged."
+  },
+  {
+   "id": "ip.source-routing",
+   "name": "Source routing",
+   "cves": [
+    "CVE-1999-0510"
+   ],
+   "severity": "medium",
+   "osi": 3,
+   "description": "The sender chooses the path of the packet to go around a firewall."
+  },
+  {
+   "id": "ip.oversized",
+   "name": "Oversized fragments",
+   "cves": [
+    "CVE-1999-0128"
+   ],
+   "severity": "high",
+   "osi": 3,
+   "description": "The fragments exceed 65535 bytes once joined."
+  },
+  {
+   "id": "ip.tiny-fragment",
+   "name": "Tiny fragment",
+   "cves": [],
+   "severity": "medium",
+   "osi": 3,
+   "description": "The TCP header is cut to hide the ports from a simple filter."
+  },
+  {
+   "id": "ip.teardrop",
+   "name": "Teardrop attack",
+   "cves": [
+    "CVE-1999-0015"
+   ],
+   "severity": "high",
+   "osi": 3,
+   "description": "The fragments overlap, which corrupted the memory of old systems."
+  },
+  {
+   "id": "ipv6.routing-header",
+   "name": "IPv6 routing header type 0",
+   "cves": [
+    "CVE-2007-2242"
+   ],
+   "severity": "medium",
+   "osi": 3,
+   "description": "This obsolete header multiplies the traffic between two routers."
+  },
+  {
+   "id": "icmp.ping-of-death",
+   "name": "Ping of death",
+   "cves": [
+    "CVE-1999-0128",
+    "CVE-2013-3183"
+   ],
+   "severity": "high",
+   "osi": 3,
+   "description": "A ping larger than 65535 bytes once joined."
+  },
+  {
+   "id": "icmp.smurf",
+   "name": "Smurf attack",
+   "cves": [
+    "CVE-1999-0513"
+   ],
+   "severity": "medium",
+   "osi": 3,
+   "description": "A ping is sent to a whole network with the address of the victim as source."
+  },
+  {
+   "id": "icmp.redirect",
+   "name": "ICMP redirect",
+   "cves": [
+    "CVE-1999-0265"
+   ],
+   "severity": "medium",
+   "osi": 3,
+   "description": "A computer asks to send the traffic through another router."
+  },
+  {
+   "id": "icmp.flood",
+   "name": "ICMP flood",
+   "cves": [],
+   "severity": "high",
+   "osi": 3,
+   "description": "A large quantity of pings saturates the computer or its connection."
+  },
+  {
+   "id": "icmpv6.bad-neighbor",
+   "name": "Bad Neighbor",
+   "cves": [
+    "CVE-2020-16898",
+    "CVE-2020-16899"
+   ],
+   "severity": "critical",
+   "osi": 3,
+   "description": "A router advertisement with a malformed list of DNS servers, aimed at Windows."
+  },
+  {
+   "id": "icmpv6.rogue-router",
+   "name": "Unexpected IPv6 router",
+   "cves": [],
+   "severity": "high",
+   "osi": 3,
+   "description": "A second computer announces itself as the router of the network."
+  },
+  {
+   "id": "icmpv6.router-flood",
+   "name": "Router advertisement flood",
+   "cves": [
+    "CVE-2010-4669"
+   ],
+   "severity": "high",
+   "osi": 3,
+   "description": "Thousands of router advertisements exhaust the systems of the network."
+  },
+  {
+   "id": "icmpv6.neighbor-spoofing",
+   "name": "IPv6 neighbor spoofing",
+   "cves": [],
+   "severity": "high",
+   "osi": 2,
+   "description": "Two computers claim the same IPv6 address."
+  },
+  {
+   "id": "arp.spoofing",
+   "name": "ARP spoofing",
+   "cves": [
+    "CVE-1999-0667"
+   ],
+   "severity": "high",
+   "osi": 2,
+   "description": "Two computers claim the same IPv4 address. One of them may be reading the traffic."
+  },
+  {
+   "id": "arp.flood",
+   "name": "ARP flood",
+   "cves": [],
+   "severity": "medium",
+   "osi": 2,
+   "description": "A large quantity of ARP messages, to fill the tables of the network."
+  },
+  {
+   "id": "dhcp.rogue-server",
+   "name": "Unexpected DHCP server",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "A second DHCP server answers on the network. It can redirect the traffic."
+  },
+  {
+   "id": "tcp.syn-flood",
+   "name": "SYN flood",
+   "cves": [
+    "CVE-1999-0116"
+   ],
+   "severity": "high",
+   "osi": 4,
+   "description": "Many connections are opened and never completed, to exhaust the server."
+  },
+  {
+   "id": "tcp.illegal-flags",
+   "name": "Impossible TCP flags",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "The packet opens and closes a connection at the same time."
+  },
+  {
+   "id": "tcp.winnuke",
+   "name": "WinNuke",
+   "cves": [
+    "CVE-1999-0153"
+   ],
+   "severity": "medium",
+   "osi": 4,
+   "description": "Urgent data sent to NetBIOS, which stopped old Windows systems."
+  },
+  {
+   "id": "tcp.sack-panic",
+   "name": "SACK Panic",
+   "cves": [
+    "CVE-2019-11477",
+    "CVE-2019-11478",
+    "CVE-2019-11479"
+   ],
+   "severity": "high",
+   "osi": 4,
+   "description": "A very small segment size with selective acknowledgments, which can stop Linux."
+  },
+  {
+   "id": "udp.flood",
+   "name": "UDP flood",
+   "cves": [],
+   "severity": "high",
+   "osi": 4,
+   "description": "A large quantity of unexpected datagrams saturates the computer."
+  },
+  {
+   "id": "udp.fraggle",
+   "name": "Fraggle or echo loop",
+   "cves": [
+    "CVE-1999-0103",
+    "CVE-1999-0514"
+   ],
+   "severity": "medium",
+   "osi": 4,
+   "description": "The obsolete services echo and chargen answer to each other without end."
+  },
+  {
+   "id": "udp.reflection",
+   "name": "Reflected flood",
+   "cves": [],
+   "severity": "high",
+   "osi": 4,
+   "description": "Servers send large answers to questions that this computer did not ask."
+  },
+  {
+   "id": "scan.syn",
+   "name": "TCP port scan",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "One computer tries many ports to find a service to attack."
+  },
+  {
+   "id": "scan.null",
+   "name": "NULL scan",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "Packets without any flag, to recognize the open ports discreetly."
+  },
+  {
+   "id": "scan.fin",
+   "name": "FIN scan",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "Packets that close a connection that does not exist, to recognize the open ports."
+  },
+  {
+   "id": "scan.xmas",
+   "name": "XMAS scan",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "Packets with an impossible combination of flags, to recognize the open ports."
+  },
+  {
+   "id": "scan.udp",
+   "name": "UDP port scan",
+   "cves": [],
+   "severity": "medium",
+   "osi": 4,
+   "description": "One computer tries many UDP ports to find a service to attack."
+  },
+  {
+   "id": "scan.outgoing",
+   "name": "Scan started by this computer",
+   "cves": [],
+   "severity": "high",
+   "osi": 4,
+   "description": "This computer contacts many others on a port that worms use. It may be infected."
+  },
+  {
+   "id": "login.ssh",
+   "name": "Repeated SSH logins",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "One computer connects again and again, as when it tries passwords."
+  },
+  {
+   "id": "login.ftp",
+   "name": "Repeated FTP logins",
+   "cves": [],
+   "severity": "medium",
+   "osi": 7,
+   "description": "One computer connects again and again, as when it tries passwords."
+  },
+  {
+   "id": "login.telnet",
+   "name": "Repeated Telnet logins",
+   "cves": [],
+   "severity": "medium",
+   "osi": 7,
+   "description": "One computer connects again and again, as when it tries passwords."
+  },
+  {
+   "id": "login.rdp",
+   "name": "Repeated RDP logins",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "One computer connects again and again, as when it tries passwords."
+  },
+  {
+   "id": "login.vnc",
+   "name": "Repeated VNC logins",
+   "cves": [],
+   "severity": "medium",
+   "osi": 7,
+   "description": "One computer connects again and again, as when it tries passwords."
+  },
+  {
+   "id": "ntp.monlist",
+   "name": "NTP monlist amplification",
+   "cves": [
+    "CVE-2013-5211"
+   ],
+   "severity": "high",
+   "osi": 7,
+   "description": "A small request that makes an old NTP server send a large answer to a victim."
+  },
+  {
+   "id": "memcached.amplification",
+   "name": "memcached amplification",
+   "cves": [
+    "CVE-2018-1000115"
+   ],
+   "severity": "high",
+   "osi": 7,
+   "description": "A request to memcached over UDP, which can multiply a traffic by 50000."
+  },
+  {
+   "id": "dns.amplification",
+   "name": "DNS amplification",
+   "cves": [],
+   "severity": "medium",
+   "osi": 7,
+   "description": "A request of type ANY, used to send a large answer to a victim."
+  },
+  {
+   "id": "dns.tunnel",
+   "name": "DNS tunnel",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "This computer sends many very long names to one domain. Data may be leaving hidden in DNS."
+  },
+  {
+   "id": "tls.heartbleed",
+   "name": "Heartbleed",
+   "cves": [
+    "CVE-2014-0160"
+   ],
+   "severity": "critical",
+   "osi": 6,
+   "description": "A TLS message asks for more bytes than it sent, to read the memory of the server."
+  }
+ ],
+ "signatures": [
+  {
+   "id": "web.log4shell",
+   "name": "Log4Shell",
+   "cves": [
+    "CVE-2021-44228",
+    "CVE-2021-45046"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A text that makes Log4j load a program from the attacker.",
+   "protocol": "tcp",
+   "ports": [],
+   "any": [
+    "${jndi:",
+    "${${lower:j",
+    "${${::-j}",
+    "${${env:"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.shellshock",
+   "name": "Shellshock",
+   "cves": [
+    "CVE-2014-6271",
+    "CVE-2014-7169"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A function definition in a header, which old versions of Bash execute.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "() { :;}",
+    "() { :; }",
+    "() { _; }",
+    "() { ignored;"
+   ]
+  },
+  {
+   "id": "web.spring4shell",
+   "name": "Spring4Shell",
+   "cves": [
+    "CVE-2022-22965"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A parameter that changes the class loader of Spring.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "class.module.classloader"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.spring-cloud",
+   "name": "Spring Cloud Function",
+   "cves": [
+    "CVE-2022-22963"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A routing expression that Spring executes.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "spring.cloud.function.routing-expression"
+   ]
+  },
+  {
+   "id": "web.struts",
+   "name": "Apache Struts",
+   "cves": [
+    "CVE-2017-5638",
+    "CVE-2018-11776"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "An OGNL expression in a header or in an address.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "%{(#_='multipart/form-data')",
+    "#_memberaccess",
+    "ognl.ognlcontext"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.apache-traversal",
+   "name": "Apache path traversal",
+   "cves": [
+    "CVE-2021-41773",
+    "CVE-2021-42013"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "An encoded path that leaves the directory of the site.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "/.%2e/",
+    "/%2e%2e/",
+    "/%%32%65",
+    "/.%%32%65"
+   ]
+  },
+  {
+   "id": "web.php-cgi",
+   "name": "PHP-CGI argument injection",
+   "cves": [
+    "CVE-2012-1823",
+    "CVE-2024-4577"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Options given to PHP through the address.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "allow_url_include",
+    "auto_prepend_file"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.phpunit",
+   "name": "PHPUnit",
+   "cves": [
+    "CVE-2017-9841"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A development tool left on a server, which executes the code that it receives.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "phpunit/src/util/php/eval-stdin.php"
+   ]
+  },
+  {
+   "id": "web.confluence",
+   "name": "Atlassian Confluence",
+   "cves": [
+    "CVE-2022-26134",
+    "CVE-2023-22515"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "An OGNL expression, or the creation of an administrator.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200,
+    8090
+   ],
+   "any": [
+    "${(#a=@org.apache.commons",
+    "/setup/setupadministrator.action",
+    "bootstrapstatusprovider.applicationconfig.setupcomplete"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.citrix",
+   "name": "Citrix ADC",
+   "cves": [
+    "CVE-2019-19781"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A path traversal on a gateway.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/vpns/"
+   ],
+   "any": [
+    "/vpn/../",
+    "/../vpns/"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.f5",
+   "name": "F5 BIG-IP",
+   "cves": [
+    "CVE-2020-5902",
+    "CVE-2022-1388"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Access to the administration without a password.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "/tmui/login.jsp/..;",
+    "/mgmt/tm/util/bash"
+   ]
+  },
+  {
+   "id": "web.fortinet",
+   "name": "Fortinet VPN file reading",
+   "cves": [
+    "CVE-2018-13379"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Reads the sessions of a VPN gateway.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/remote/fgt_lang?lang=",
+    "sslvpn_websession"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.pulse",
+   "name": "Pulse Secure file reading",
+   "cves": [
+    "CVE-2019-11510"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Reads any file of a VPN gateway.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/dana-na/",
+    "/dana/html5acc/guacamole/"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.proxyshell",
+   "name": "ProxyShell",
+   "cves": [
+    "CVE-2021-34473",
+    "CVE-2021-34523",
+    "CVE-2021-31207"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Access to the internal services of Microsoft Exchange.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/autodiscover/autodiscover.json"
+   ],
+   "any": [
+    "powershell",
+    "/mapi/",
+    "%3f@"
+   ]
+  },
+  {
+   "id": "web.vcenter",
+   "name": "VMware vCenter upload",
+   "cves": [
+    "CVE-2021-21972"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Sends a program to the server.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "/ui/vropspluginui/rest/services/uploadova"
+   ]
+  },
+  {
+   "id": "web.weblogic",
+   "name": "Oracle WebLogic",
+   "cves": [
+    "CVE-2020-14882",
+    "CVE-2020-14883"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Reaches the administration console without a password.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200,
+    7001
+   ],
+   "any": [
+    "/console/images/%252e%252e",
+    "/console/css/%252e%252e",
+    "com.tangosol.coherence.mvel2"
+   ]
+  },
+  {
+   "id": "web.drupal",
+   "name": "Drupalgeddon 2",
+   "cves": [
+    "CVE-2018-7600"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A form field that Drupal executes.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "[#post_render]",
+    "[#lazy_builder]",
+    "mail[#markup]"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.thinkphp",
+   "name": "ThinkPHP",
+   "cves": [
+    "CVE-2018-20062"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Calls a function of PHP through the address.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "invokefunction",
+    "call_user_func_array"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.gpon",
+   "name": "GPON router",
+   "cves": [
+    "CVE-2018-10561",
+    "CVE-2018-10562"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Commands sent to a home router.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/gponform/diag_form"
+   ]
+  },
+  {
+   "id": "web.dlink-hnap",
+   "name": "D-Link HNAP",
+   "cves": [
+    "CVE-2015-2051"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Commands sent to a home router.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "any": [
+    "soapaction: http://purenetworks.com/hnap1/`",
+    "soapaction: \"http://purenetworks.com/hnap1/getdevicesettings/`"
+   ]
+  },
+  {
+   "id": "web.realtek",
+   "name": "Realtek SDK",
+   "cves": [
+    "CVE-2014-8361"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Commands sent to a router through UPnP.",
+   "protocol": "tcp",
+   "ports": [
+    52869
+   ],
+   "all": [
+    "/picsdesc.xml",
+    "addportmapping"
+   ]
+  },
+  {
+   "id": "web.huawei",
+   "name": "Huawei HG532",
+   "cves": [
+    "CVE-2017-17215"
+   ],
+   "severity": "high",
+   "osi": 7,
+   "description": "Commands sent to a router through its update service.",
+   "protocol": "tcp",
+   "ports": [
+    37215
+   ],
+   "all": [
+    "/ctrlt/deviceupgrade_1"
+   ]
+  },
+  {
+   "id": "web.elasticsearch",
+   "name": "Elasticsearch script",
+   "cves": [
+    "CVE-2015-1427",
+    "CVE-2014-3120"
+   ],
+   "severity": "high",
+   "osi": 7,
+   "description": "A script that leaves its sandbox.",
+   "protocol": "tcp",
+   "ports": [
+    9200
+   ],
+   "all": [
+    "_search",
+    "script"
+   ],
+   "any": [
+    "java.lang.runtime",
+    "getruntime()"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.jenkins",
+   "name": "Jenkins file reading",
+   "cves": [
+    "CVE-2024-23897"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Reads the files of the server through the command line interface.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "/cli?remoting=false"
+   ]
+  },
+  {
+   "id": "web.teamcity",
+   "name": "TeamCity authentication bypass",
+   "cves": [
+    "CVE-2024-27198"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Creates an administrator without a password.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200,
+    8111
+   ],
+   "all": [
+    "?jsp=/app/rest/"
+   ]
+  },
+  {
+   "id": "web.screenconnect",
+   "name": "ScreenConnect setup",
+   "cves": [
+    "CVE-2024-1709"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Starts the first configuration again to create an administrator.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200,
+    8040
+   ],
+   "any": [
+    "/setupwizard.aspx/"
+   ]
+  },
+  {
+   "id": "web.panos",
+   "name": "PAN-OS GlobalProtect",
+   "cves": [
+    "CVE-2024-3400"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A session name that becomes a command.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "sessid="
+   ],
+   "any": [
+    "/../../../opt/panlogs/",
+    "/../../../../opt/panlogs/"
+   ]
+  },
+  {
+   "id": "web.activemq",
+   "name": "Apache ActiveMQ",
+   "cves": [
+    "CVE-2023-46604"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A message that loads a configuration from the attacker.",
+   "protocol": "tcp",
+   "ports": [
+    61616
+   ],
+   "all": [
+    "org.springframework.context.support.classpathxmlapplicationcontext"
+   ]
+  },
+  {
+   "id": "web.moveit",
+   "name": "MOVEit Transfer",
+   "cves": [
+    "CVE-2023-34362"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A forged header that reaches the database.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "x-silock-transaction: folder_add_by_path"
+   ]
+  },
+  {
+   "id": "web.command-injection",
+   "name": "Command in an address",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "A shell command hidden in the address of a page.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "http/1."
+   ],
+   "any": [
+    ";wget http",
+    "|7c|wget http",
+    ";curl http",
+    "$(wget ",
+    "`wget ",
+    "&&wget http",
+    ";cat /etc/passwd",
+    "|7c|cat /etc/passwd"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.path-traversal",
+   "name": "Path traversal",
+   "cves": [],
+   "severity": "medium",
+   "osi": 7,
+   "description": "An address that tries to leave the directory of the site.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "http/1."
+   ],
+   "any": [
+    "../../../etc/passwd",
+    "../../../../etc/",
+    "..\\..\\..\\windows"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "web.sql-injection",
+   "name": "SQL injection",
+   "cves": [],
+   "severity": "high",
+   "osi": 7,
+   "description": "A database request hidden in the address of a page.",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    8000,
+    8080,
+    8081,
+    8088,
+    8443,
+    8888,
+    9000,
+    9200
+   ],
+   "all": [
+    "http/1."
+   ],
+   "any": [
+    "' or '1'='1",
+    "' or 1=1--",
+    "union select ",
+    "union all select ",
+    "information_schema.tables"
+   ],
+   "percentDecoding": true
+  },
+  {
+   "id": "smb.eternalblue",
+   "name": "EternalBlue",
+   "cves": [
+    "CVE-2017-0144",
+    "CVE-2017-0145"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "An obsolete SMBv1 transaction, as used by WannaCry.",
+   "protocol": "tcp",
+   "ports": [
+    445,
+    139
+   ],
+   "all": [
+    "|ff|SMB|33 00 00 00 00|"
+   ]
+  },
+  {
+   "id": "smb.doublepulsar",
+   "name": "SMBv1 transaction session setup",
+   "cves": [
+    "CVE-2017-0144"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "The message by which the DoublePulsar implant is contacted.",
+   "protocol": "tcp",
+   "ports": [
+    445
+   ],
+   "all": [
+    "|ff|SMB|32 00 00 00 00|",
+    "|0e 00|"
+   ]
+  },
+  {
+   "id": "smb.smbghost",
+   "name": "SMBGhost",
+   "cves": [
+    "CVE-2020-0796"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A compressed SMB message, which can overflow the memory of Windows 10.",
+   "protocol": "tcp",
+   "ports": [
+    445
+   ],
+   "all": [
+    "|fc|SMB"
+   ]
+  },
+  {
+   "id": "rdp.bluekeep",
+   "name": "BlueKeep",
+   "cves": [
+    "CVE-2019-0708"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "A reserved channel opened too early in a remote desktop session.",
+   "protocol": "tcp",
+   "ports": [
+    3389
+   ],
+   "all": [
+    "MS_T120"
+   ]
+  },
+  {
+   "id": "mssql.slammer",
+   "name": "SQL Slammer",
+   "cves": [
+    "CVE-2002-0649"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "The worm that spreads through SQL Server Resolution.",
+   "protocol": "udp",
+   "ports": [
+    1434
+   ],
+   "all": [
+    "|04 01 01 01 01 01|"
+   ]
+  },
+  {
+   "id": "redis.command",
+   "name": "Redis takeover",
+   "cves": [
+    "CVE-2022-0543"
+   ],
+   "severity": "high",
+   "osi": 7,
+   "description": "Changes the files of Redis to write a program on the computer.",
+   "protocol": "tcp",
+   "ports": [
+    6379
+   ],
+   "any": [
+    "config set dir",
+    "config|0d 0a|$3|0d 0a|set|0d 0a|$3|0d 0a|dir",
+    "slaveof ",
+    "package.loadlib("
+   ]
+  },
+  {
+   "id": "ftp.vsftpd",
+   "name": "vsftpd back door",
+   "cves": [
+    "CVE-2011-2523"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "The user name that opens a hidden access in a modified version of vsftpd.",
+   "protocol": "tcp",
+   "ports": [
+    21
+   ],
+   "all": [
+    "user ",
+    ":)|0d 0a|"
+   ]
+  },
+  {
+   "id": "ftp.proftpd",
+   "name": "ProFTPD copy",
+   "cves": [
+    "CVE-2015-3306"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Copies files without a password.",
+   "protocol": "tcp",
+   "ports": [
+    21
+   ],
+   "any": [
+    "site cpfr ",
+    "site cpto "
+   ]
+  },
+  {
+   "id": "ssh.libssh",
+   "name": "libssh authentication bypass",
+   "cves": [
+    "CVE-2018-10933"
+   ],
+   "severity": "critical",
+   "osi": 7,
+   "description": "The client announces that it is already authenticated.",
+   "protocol": "tcp",
+   "ports": [
+    22,
+    2222
+   ],
+   "all": [
+    "|00 00 00 0c 0a 34|"
+   ]
+  },
+  {
+   "id": "docker.api",
+   "name": "Docker without a password",
+   "cves": [],
+   "severity": "critical",
+   "osi": 7,
+   "description": "Creates a container through the unprotected interface of Docker.",
+   "protocol": "tcp",
+   "ports": [
+    2375
+   ],
+   "any": [
+    "/containers/create",
+    "/images/create"
+   ]
+  }
+ ]
+}

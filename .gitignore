@@ -1,0 +1,11 @@
+/build*/
+/dist/
+*.user
+.cache/
+compile_commands.json
+
+# Temporary files of sshfs, for files deleted while they are open
+.fuse_hidden*
+
+# Python cache
+__pycache__/
